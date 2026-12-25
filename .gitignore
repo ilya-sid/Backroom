@@ -1,0 +1,10 @@
+.work/
+.playwright-cli/
+dist/
+
+.build-go/
+publication/
+.env
+*.pem
+*.key
+.DS_Store

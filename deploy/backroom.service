@@ -1,0 +1,42 @@
+[Unit]
+Description=Backroom console
+After=network-online.target backroom-helper.service
+Wants=network-online.target backroom-helper.service
+StartLimitIntervalSec=90
+StartLimitBurst=8
+
+[Service]
+Type=simple
+User=backroom
+Group=backroom
+ExecStart=/usr/local/lib/backroom/backroom
+Restart=on-failure
+RestartSec=8
+StateDirectory=backroom
+StateDirectoryMode=0700
+EnvironmentFile=/etc/backroom/listen.env
+LoadCredential=users.json:/etc/backroom/users.json
+LoadCredential=services.json:/etc/backroom/services.json
+LoadCredential=links.json:/etc/backroom/links.json
+Environment=BR_AUTH=%d/users.json BR_SECRETS=%d/services.json BR_LINKS=%d/links.json
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+InaccessiblePaths=-/run/docker.sock -/run/containerd
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target

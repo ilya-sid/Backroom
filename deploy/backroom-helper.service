@@ -1,0 +1,26 @@
+[Unit]
+Description=Backroom local control helper
+After=docker.service
+
+[Service]
+Type=simple
+User=root
+Group=backroom
+ExecStart=/usr/local/lib/backroom/backroom helper
+Restart=on-failure
+RestartSec=3
+RuntimeDirectory=backroom
+RuntimeDirectoryMode=0750
+Environment=BR_POWER=yes
+UMask=0077
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target
